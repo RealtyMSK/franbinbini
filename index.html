@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Franbinbini by Sayapushky</title>
+<meta name="description" content="Лимитированные коллекции: фрукты, ягоды и новогодние вкусы в шоколаде.">
+<meta property="og:title" content="Franbinbini by Sayapushky">
+<meta property="og:description" content="Фрукты и ягоды в шоколаде, лимитированный выпуск">
+<meta property="og:image" content="https://realtymsk.github.io/franbinbini/img/mandarin.jpg">
+<meta property="og:url" content="https://realtymsk.github.io/franbinbini/">
+<meta property="og:type" content="website">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Allura&family=Montserrat:wght@400;500;600&family=Urbanist:wght@300;400&display=swap">
+<style>
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:62px}
+body{color-scheme:dark;margin:0;background:#100d0e;color:#f4eeee;font:16px/1.55 Montserrat,Arial,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+h1,h2{font-weight:500;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,4.6vw,60px)}h2{font-size:clamp(30px,3.6vw,48px)}
+p{margin:0}
+a{color:inherit}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.logo{font:300 30px/1 Urbanist,Montserrat,sans-serif;text-decoration:none;background:linear-gradient(180deg,#fff,#b9b5ba);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sig{font:26px/1 Allura,cursive;color:#e5b9c0}
+nav{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:8px 24px;padding:10px max(4vw,16px);background:#100d0e}
+nav .sig{margin-right:auto}
+nav a:not(.logo){text-decoration:none;min-height:44px;display:flex;align-items:center;font-size:15px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:12px 28px;border:0;border-radius:30px;background:#f4eeee;color:#1a1214;font-weight:600;text-decoration:none;text-align:center}
+.btn:hover{background:#fff}
+.btn.o{background:transparent;color:#f4eeee;box-shadow:inset 0 0 0 1px #a59a9d}
+nav a.btn{min-height:44px;padding:8px 20px;font-size:15px}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);background:#7d2708;align-items:stretch}
+.hero div{padding:clamp(32px,6vw,96px) max(4vw,16px);display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:24px}
+.hero p{max-width:46ch;font-size:18px}
+.hero .price{font-size:clamp(44px,6vw,80px);line-height:1;font-weight:400;font-family:Urbanist,Montserrat,sans-serif}
+.hero .price+p{margin-top:-12px}
+.hero button{border:0;padding:0;background:none;display:block}
+.hero img{width:100%;height:100%;object-fit:cover}
+.set{padding:clamp(48px,7vw,104px) max(4vw,16px)}
+.set>header{display:flex;flex-wrap:wrap;gap:12px 48px;align-items:end;justify-content:space-between;margin-bottom:clamp(24px,3vw,44px)}
+.set>header p{max-width:44ch}
+.grid{display:grid;gap:clamp(28px,3vw,48px) clamp(16px,2vw,32px);grid-template-columns:repeat(6,minmax(0,1fr))}
+.item{grid-column:span 2;display:flex;flex-direction:column;gap:14px}
+.item.big{grid-column:span 3}
+.pic{position:relative;border:0;padding:0;background:#0005;overflow:hidden;cursor:zoom-in;display:block;width:100%;border-radius:4px}
+.pic img{width:100%;aspect-ratio:1;object-fit:cover;transition:transform .6s}
+.pic:hover img{transform:scale(1.04)}
+.pic span{position:absolute;right:14px;bottom:14px;width:44px;height:44px;border-radius:50%;background:#100d0ecc;display:grid;place-items:center}
+.row{display:flex;flex-wrap:wrap;gap:12px 20px;justify-content:space-between;align-items:center}
+.item h3{margin:0;font-size:21px;font-weight:500;line-height:1.2}
+.item h3+p{font-size:15px}
+.add{min-height:48px;padding:10px 22px}
+.qty{display:flex;align-items:center;gap:4px}
+.qty button{width:48px;height:48px;border-radius:50%;border:1px solid currentColor;background:none;font-size:22px;line-height:1}
+.qty b{min-width:36px;text-align:center;font-size:18px}
+.ny{background:#22384f}.noir{background:#17151a}
+.order{background:#f1e7e5;color:#24171a;padding:clamp(48px,7vw,104px) max(4vw,16px);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px clamp(32px,6vw,96px)}
+.order :focus-visible{outline-color:#4a1222}
+.order h2{margin-bottom:24px}
+.line{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:16px;align-items:center;padding:12px 0;border-bottom:1px solid #cdbbb9}
+.line img{width:64px;height:64px;object-fit:cover;border-radius:4px}
+.promo{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.promo label{flex:1 0 100%;font-weight:600}
+.promo input{flex:1 1 180px;min-height:52px;padding:10px 18px;border:1px solid #7d6769;border-radius:30px;background:#fff;font-size:16px}
+.order .btn{background:#4a1222;color:#fff}.order .btn:hover{background:#651a30}
+.order .btn.o{background:none;color:#4a1222;box-shadow:inset 0 0 0 1px #4a1222}
+#pmsg{min-height:26px;margin-top:8px;font-weight:600}
+.sum{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-top:20px;font-size:20px;font-weight:600}
+.sum b{font:400 56px/1 Urbanist,Montserrat,sans-serif}
+.send{display:grid;gap:12px;margin-top:24px}
+.tel{font:400 clamp(30px,4vw,46px)/1.1 Urbanist,Montserrat,sans-serif;white-space:nowrap}
+#note{min-height:52px;margin-top:14px;font-weight:500}
+footer{padding:40px max(4vw,16px);display:flex;flex-wrap:wrap;gap:12px 24px;align-items:baseline;font-size:14px;color:#cfc4c6}
+footer p{margin-left:auto}
+dialog{width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#0a0809;color:#fff;overflow:hidden}
+#stage{position:absolute;inset:0;overflow:hidden;touch-action:none;cursor:grab}
+#stage:active{cursor:grabbing}
+#stage img{position:absolute;left:0;top:0;transform-origin:0 0;max-width:none;user-select:none;-webkit-user-drag:none;will-change:transform}
+.bar{position:absolute;display:flex;gap:8px;align-items:center}
+.bar button{width:48px;height:48px;border-radius:50%;border:0;background:#241c1fe6;color:#fff;display:grid;place-items:center}
+.bar button:hover{background:#4a3b40}
+.top{top:14px;left:16px;right:14px;justify-content:space-between}
+.top p{background:#0a0809cc;padding:8px 16px;border-radius:24px;font-weight:500}
+.bot{bottom:18px;left:50%;transform:translateX(-50%)}
+.bot output{min-width:64px;text-align:center;background:#241c1fe6;border-radius:24px;padding:12px 8px;font-size:14px}
+svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+@media(max-width:820px){.hero,.order{grid-template-columns:minmax(0,1fr)}.hero button{order:-1}.hero img{aspect-ratio:1;max-height:none}.item,.item.big{grid-column:span 3}nav a.h{display:none}}
+@media(max-width:560px){.line .qty{grid-column:2}.item,.item.big{grid-column:span 6}nav .sig{font-size:22px}.logo{font-size:25px}nav{gap:8px 12px}nav a.btn{padding:8px 14px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.pic img{transition:none}}
+</style>
+</head>
+<body>
+<nav><a class="logo" href="#top">Franbinbini</a><span class="sig">by Sayapushky</span><a class="h" href="#ny">Новый год</a><a class="h" href="#noir">Noir и Blush</a><a class="btn" href="#order">Заказ<span id="cnt"></span></a></nav>
+<main id="top">
+<section class="hero"><div>
+<h1>Фрукты и ягоды в&nbsp;шоколаде, лимитированный выпуск</h1>
+<p>Десять вкусов в подарочных коробках: мандарин и снег к новогоднему столу, инжир, личи и даже красная икра.</p>
+<span class="price" id="hp">999 ₽</span><p id="hd">за любую коробку, только до 31 декабря</p>
+<a class="btn" href="#ny">Выбрать коробку</a>
+</div><button type="button" data-zoom="mandarin" aria-label="Рассмотреть коробку «Мандарин» крупно"><img src="img/mandarin.jpg" alt="Оранжевая туба Franbinbini с дольками мандарина в тёмном шоколаде, рядом чёрная крышка"></button></section>
+<section class="set ny" id="ny"><header><h2>Новый год по-русски</h2><p>Праздничный выпуск с шутками: снег, огурцы, учительница и год, который вот-вот перевернётся.</p></header><div class="grid" data-set="ny"></div></section>
+<section class="set noir" id="noir"><header><h2>Noir и Blush</h2><p>Тёмный инжир и нежный личи.</p></header><div class="grid" data-set="noir"></div></section>
+<section class="order" id="order"><div><h2>Ваш заказ</h2><div id="lines"></div>
+<form class="promo" id="pf"><label for="promo">Промокод</label><input id="promo" autocomplete="off" autocapitalize="characters" spellcheck="false"><button class="btn o">Применить</button></form><p id="pmsg" role="status"></p>
+<div class="sum"><span>Итого</span><b id="total"></b></div></div>
+<div><h2>Напишите нам</h2><p>Номер один для всех мессенджеров. Текст заказа соберётся сам, останется его отправить.</p><p class="tel" style="margin-top:20px">8 915 490 61 83</p>
+<div class="send"><a class="btn" id="tg" target="_blank" rel="noopener">Написать в Telegram</a><button class="btn" id="mx" type="button">Написать в MAX</button><a class="btn" id="sm">Отправить СМС</a><button class="btn o" id="cp" type="button">Скопировать текст заказа</button></div><p id="note" role="status"></p></div></section>
+</main>
+<footer><span class="logo">Franbinbini</span><span class="sig">by Sayapushky</span><p>На изображениях показан дизайн упаковки.</p></footer>
+<dialog id="dlg" aria-label="Просмотр коробки"><div id="stage"><img id="zi" alt=""></div>
+<div class="bar top"><p id="zt"></p><button type="button" id="zc" aria-label="Закрыть"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div>
+<div class="bar bot"><button type="button" id="zp" aria-label="Предыдущее фото"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" id="zm" aria-label="Отдалить"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button><output id="zo">100%</output><button type="button" id="za" aria-label="Приблизить"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></button><button type="button" id="zn" aria-label="Следующее фото"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div></dialog>
+<script>
+{
+const PRICE=999,PROMO=199,TEL='+79154906183';
+const ITEMS=[
+['six','ny','Six Seven','цифры 6 и 7 из тёмного и белого шоколада',[],1],
+['snow','ny','Снег в шоколаде','даже снег зимой можно продать, если он в шоколаде',[],1],
+['caviar','ny','Красная икра','в белом шоколаде: жить красиво не запретишь'],
+['mandarin','ny','Мандарин','дольки в тёмном шоколаде'],
+['cucumber','ny','Маринованные огурцы','в тёмном шоколаде'],
+['mac','ny','Макароны с сыром','в шоколаде, для макаронно-сырных детей'],
+['teacher','ny','Учительница в шоколаде','хотя бы на новогодние каникулы она спрячется'],
+['broccoli','ny','Брокколи','в шоколаде, именной выпуск'],
+['fig','noir','Fig Noir','мини-инжир в тёмном шоколаде',[],1],
+['lychee','noir','Lychee Blush','личи в белом шоколаде',['lychee2'],1]
+].map(([id,set,name,sub,more,big])=>({big,id,set,name,sub,more:more||[]}));
+const $=i=>document.getElementById(i),by=id=>ITEMS.find(x=>x.id===id);
+const live=()=>new Date()<new Date(2027,0,1);
+let S={cart:{},promo:false};
+const KEY='franbinbini-cart';
+const load=o=>{if(!o)return;for(const x of ITEMS){const n=Math.min(99,Math.max(0,o.cart?.[x.id]|0));if(n)S.cart[x.id]=n;}S.promo=!!o.promo;};
+try{load(JSON.parse(localStorage.getItem(KEY)))}catch{}
+// промокод: русские и латинские буквы, другая раскладка и опечатки
+const RU='абвгдеёжзийклмнопрстуфхцчшщъыьэюя',LA='a,b,v,g,d,e,e,j,z,i,i,k,l,m,n,o,p,r,s,t,u,f,h,c,c,s,s,,i,,e,iu,ia'.split(',');
+const EN="f,dult`;pbqrkvyjghcnea[wxio]sm'.z",KB={};[...EN].forEach((c,i)=>KB[c]=RU[i]);
+const norm=s=>[...s.toLowerCase()].map(c=>{const i=RU.indexOf(c);return i<0?(c==='j'?'i':c):LA[i]}).join('').replace(/s?ch|sh/g,'s').replace(/oo/g,'u').replace(/y/g,'i').replace(/[^a-z]/g,'').replace(/(.)\1+/g,'$1');
+const dist=(a,b)=>{let p=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){const q=[i];for(let j=1;j<=b.length;j++)q[j]=Math.min(p[j]+1,q[j-1]+1,p[j-1]+(a[i-1]!==b[j-1]));p=q}return p[b.length]};
+const okPromo=s=>[s,[...s.toLowerCase()].map(c=>KB[c]??c).join('')].some(v=>{const n=norm(v);return n.length>4&&['саяпушки','саяпкинки'].some(t=>dist(n,norm(t))<=3)});
+const count=()=>Object.values(S.cart).reduce((a,b)=>a+b,0);
+const total=()=>count()*(S.promo?PROMO:PRICE);
+const rub=n=>n.toLocaleString('ru-RU')+' ₽';
+const sumText=()=>!count()?rub(0):S.promo||live()?rub(total()):'уточним';
+const text=()=>{const l=ITEMS.filter(x=>S.cart[x.id]).map(x=>`${x.name} (${x.sub}): ${S.cart[x.id]} шт.`);
+ return l.length?`Здравствуйте! Хочу заказать Franbinbini:\n${l.join('\n')}\n${S.promo?'Промокод: САЯПУШКИ\n':''}Итого: ${sumText()}`:'Здравствуйте! Хочу заказать Franbinbini.'};
+const ctl=x=>S.cart[x.id]?`<div class="qty"><button type="button" data-d="-1" data-id="${x.id}" aria-label="Убрать одну: ${x.name}">−</button><b>${S.cart[x.id]}</b><button type="button" data-d="1" data-id="${x.id}" aria-label="Добавить ещё: ${x.name}">+</button></div>`:`<button type="button" class="btn add" data-d="1" data-id="${x.id}">В заказ</button>`;
+for(const g of document.querySelectorAll('[data-set]'))g.innerHTML=ITEMS.filter(x=>x.set===g.dataset.set).map(x=>`<article class="item${x.big?' big':''}"><button type="button" class="pic" data-zoom="${x.id}" aria-label="Рассмотреть ${x.name} крупно"><img src="img/${x.id}-s.jpg" loading="lazy" alt="Коробка ${x.name}: ${x.sub}"><span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21M7.5 10.5h6M10.5 7.5v6"/></svg></span></button><div><h3>${x.name}</h3><p>${x.sub}</p></div><div class="row"><b class="pr">${live()?rub(PRICE):'Цена по запросу'}</b><div data-ctl="${x.id}"></div></div></article>`).join('');
+function draw(){
+ for(const c of document.querySelectorAll('[data-ctl]'))c.innerHTML=ctl(by(c.dataset.ctl));
+ $('cnt').textContent=count()?`: ${count()}`:'';
+ $('lines').innerHTML=ITEMS.filter(x=>S.cart[x.id]).map(x=>`<div class="line"><img src="img/${x.id}-s.jpg" alt=""><div><b>${x.name}</b><br>${x.sub}</div>${ctl(x)}</div>`).join('')||'<p>Пока пусто. Добавьте коробку из коллекции выше.</p>';
+ $('total').textContent=sumText();
+ $('pmsg').textContent=S.promo?`Промокод принят: каждая коробка по ${rub(PROMO)}`:'';
+ $('tg').href=`https://t.me/${TEL}?text=${encodeURIComponent(text())}`;$('sm').href=`sms:${TEL}?&body=${encodeURIComponent(text())}`;
+ try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}
+}
+if(!live()){$('hp').textContent='Цена по запросу';$('hd').textContent='Предложение до 31 декабря завершилось, напишите нам.'}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-d]'),z=e.target.closest('[data-zoom]');
+ if(b){const id=b.dataset.id,d=+b.dataset.d,box=b.closest('[data-ctl]');S.cart[id]=Math.min(99,Math.max(0,(S.cart[id]|0)+d));if(!S.cart[id])delete S.cart[id];draw();(box?box.querySelector(`[data-d="${d}"]`)||box.querySelector('button'):document.querySelector(`#lines [data-id="${id}"][data-d="${d}"]`))?.focus({preventScroll:true})}
+ if(z)open_(z.dataset.zoom)});
+$('pf').addEventListener('submit',e=>{e.preventDefault();const v=$('promo').value.trim();S.promo=okPromo(v);draw();if(!S.promo)$('pmsg').textContent=v?'Такого промокода нет. Проверьте и попробуйте ещё раз.':'Введите промокод.'});
+const copy=async(t,ok)=>{try{await navigator.clipboard.writeText(t);$('note').textContent=ok}catch{$('note').textContent='Не удалось скопировать. Наш номер: 8 915 490 61 83.'}};
+$('mx').addEventListener('click',()=>copy(text(),'Текст заказа скопирован. Откройте MAX, найдите номер 8 915 490 61 83 и вставьте текст в чат.'));
+$('cp').addEventListener('click',()=>copy(text(),'Текст заказа скопирован.'));
+$('sm').addEventListener('click',()=>{$('note').textContent='Если СМС не открылась, скопируйте текст и отправьте на номер 8 915 490 61 83.'});
+// просмотр с приближением
+const SH=ITEMS.flatMap(x=>[x.id,...x.more].map(f=>({f,x})));let k=0,s=1,fit=1,X=0,Y=0,w=1,h=1;const st=$('stage'),im=$('zi'),P=new Map();const MAX=8;
+const put=()=>{const W=st.clientWidth,H=st.clientHeight,a=w*s,b=h*s;X=a<=W?(W-a)/2:Math.min(0,Math.max(W-a,X));Y=b<=H?(H-b)/2:Math.min(0,Math.max(H-b,Y));im.style.transform=`translate(${X}px,${Y}px) scale(${s})`;$('zo').textContent=Math.round(s/fit*100)+'%'};
+const zoom=(f,cx=st.clientWidth/2,cy=st.clientHeight/2)=>{const n=Math.min(fit*MAX,Math.max(fit,s*f)),r=n/s;X=cx-(cx-X)*r;Y=cy-(cy-Y)*r;s=n;put()};
+const reset=()=>{w=im.naturalWidth||1;h=im.naturalHeight||1;s=fit=Math.min(st.clientWidth/w,st.clientHeight/h);put()};
+const show=i=>{k=(i+SH.length)%SH.length;const{f,x}=SH[k];im.style.visibility='hidden';im.onload=()=>{reset();im.style.visibility=''};im.src=`img/${f}.jpg`;im.alt=`Коробка ${x.name}: ${x.sub}`;$('zt').textContent=x.name};
+const open_=id=>{$('dlg').showModal();P.clear();show(SH.findIndex(q=>q.f===id))};
+$('zc').onclick=()=>$('dlg').close();$('za').onclick=()=>zoom(1.6);$('zm').onclick=()=>zoom(1/1.6);$('zp').onclick=()=>show(k-1);$('zn').onclick=()=>show(k+1);
+$('dlg').addEventListener('keydown',e=>{const a={ArrowLeft:()=>show(k-1),ArrowRight:()=>show(k+1),'+':()=>zoom(1.4),'=':()=>zoom(1.4),'-':()=>zoom(1/1.4)}[e.key];if(a){e.preventDefault();a()}});
+st.addEventListener('wheel',e=>{e.preventDefault();zoom(Math.exp(-Math.max(-60,Math.min(60,e.deltaY))*.006),e.clientX,e.clientY)},{passive:false});
+st.addEventListener('dblclick',e=>s>fit*1.05?reset():zoom(3.5,e.clientX,e.clientY));
+
+st.addEventListener('pointerdown',e=>{st.setPointerCapture(e.pointerId);P.set(e.pointerId,[e.clientX,e.clientY])});
+st.addEventListener('pointermove',e=>{const o=P.get(e.pointerId);if(!o)return;const n=[e.clientX,e.clientY];if(P.size===1){X+=n[0]-o[0];Y+=n[1]-o[1];put()}else{const q=[...P].find(([i])=>i!==e.pointerId)[1],d0=Math.hypot(o[0]-q[0],o[1]-q[1])||1,d1=Math.hypot(n[0]-q[0],n[1]-q[1]);X+=(n[0]-o[0])/2;Y+=(n[1]-o[1])/2;zoom(d1/d0,(n[0]+q[0])/2,(n[1]+q[1])/2)}P.set(e.pointerId,n)});
+for(const t of['pointerup','pointercancel','lostpointercapture'])st.addEventListener(t,e=>P.delete(e.pointerId));
+addEventListener('resize',()=>{if($('dlg').open)reset()});
+const hot=window.claude?.hot;hot?.snapshot?.(()=>S);
+const start=d=>{load(d);draw()};hot?.ready?hot.ready(start):start(hot?.data);
+}
+</script>
+</body>
+</html>
